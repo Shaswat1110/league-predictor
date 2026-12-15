@@ -6,13 +6,14 @@ Probabilistic season forecasts for seven football leagues, updated automatically
 
 ### [Open the dashboard → league-predictor.pages.dev](https://league-predictor.pages.dev)
 
-Private: sign in with an approved email address and enter the one-time code Cloudflare sends you.
+Anyone can open it: enter your email address and type the one-time code Cloudflare emails you.
+No password needed; you stay signed in for 24 hours.
 To run it on your own computer instead, see [Quick start](#quick-start).
 
 For every league the dashboard shows who is likely to win the title, finish in the top four or go
 down, each club's projected points with an 80% range, the chance of every finishing position, odds
-for the upcoming matches, the top-scorer race, player stat leaders and (Premier League) current
-injuries. Every number comes from a match model tested on seasons it never saw, and 20,000 simulated
+for the upcoming matches, the top-scorer race, and player stat leaders (on a local copy, also
+current injuries). Every number comes from a match model tested on seasons it never saw, and 20,000 simulated
 seasons.
 
 ---
@@ -39,7 +40,7 @@ seasons.
 | Next fixtures | Home win / draw / away win probabilities for the next matches |
 | Projected table | Current points, expected final points with 80% range, title / top-four / relegation chances; sortable |
 | Finishing positions | Heatmap of each club's probability of finishing in every position |
-| Players | Top-scorer race with projected goals and top-scorer chance, eight stat leaderboards, injuries |
+| Players | Top-scorer race with projected goals and top-scorer chance, eight stat leaderboards, injuries (local copy only) |
 | How accurate is it? | Held-out results against simple baselines and bookmaker odds, plus a calibration chart |
 
 The dashboard has Light, Dark and Night themes, works on phones, and picks up new forecasts by itself
@@ -124,8 +125,9 @@ Re-tune each summer, once a season has finished.
 
 [`.github/workflows/update.yml`](.github/workflows/update.yml) runs at **09:00 and 21:00 India time**
 (or on demand from the Actions tab). Each run tests the code, refreshes every league, stores the new
-forecasts in this repository and deploys the dashboard to Cloudflare Pages, where Cloudflare Access
-limits it to approved email addresses.
+forecasts in this repository and deploys the dashboard to Cloudflare Pages, where Cloudflare Access asks each
+visitor to sign in with an email code. Cloud builds set `LP_SHARED_SITE=1`, which leaves the
+personal-use-only injury data out of the shared site entirely.
 
 Setup, once:
 
@@ -135,7 +137,7 @@ Setup, once:
    (optionally `APIFOOTBALL_KEY`).
 4. Run the workflow once; it creates the Pages project `league-predictor`.
 5. In Cloudflare Zero Trust, add a self-hosted Access application for `league-predictor.pages.dev`
-   allowing only your email, and turn on *Restrict previews* in the Pages project settings.
+   (a policy allowing everyone, signed in by one-time email code), and turn on *Restrict previews* in the Pages project settings.
 6. Add the repository variable `ACCESS_READY` = `true` and run the workflow again.
 
 Deployment stays off until step 6, so the site is never public, not even briefly.
@@ -170,15 +172,16 @@ Deployment stays off until step 6, so the site is never public, not even briefly
 | Injuries and suspensions | Fantasy Premier League game data | Premier League |
 | Injuries (optional, key needed) | API-Football | Free plan covers past seasons only |
 
-**Personal use only.** The Fantasy Premier League and API-Football terms allow private, personal use,
-and the terms of the other sources have not been verified for public display. Keep the dashboard
-private (as the cloud setup does) unless every source's terms allow otherwise. Raw downloads stay in
+**Personal use only for injuries.** The Fantasy Premier League and API-Football terms allow private,
+personal use, so injury reports appear only when you run the dashboard on your own computer; the
+shared site never includes them. The terms of ESPN and football-data.co.uk have not been verified
+for public display. Raw downloads stay in
 `data/raw/` and are never published.
 
 ## Limitations
 
-- Injuries, suspensions, transfers and minutes played are not part of the model; injury reports are
-  shown for reference only.
+- Injuries, suspensions, transfers and minutes played are not part of the model; injury reports (local
+  copy only) are shown for reference only.
 - La Liga and Serie A break ties on head-to-head results; the simulator uses goal difference.
 - Playoffs, relegation play-offs, the ISL playoff format and MLS conferences and MLS Cup are not
   modelled; only the league table is forecast.
