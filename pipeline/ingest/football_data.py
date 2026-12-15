@@ -61,9 +61,17 @@ def load_season(season: str, div: str = "E0", refresh: bool = False) -> pd.DataF
 
 
 def load_all(first: int = 2014, last: int = 2026, div: str = "E0", refresh_current: bool = True, prefix: str = "") -> pd.DataFrame:
+    import urllib.error
     frames = []
+    newest = season_codes(last, last)[0]
     for s in season_codes(first, last):
-        frames.append(load_season(s, div, refresh=refresh_current and s == season_codes(last, last)[0]))
+        try:
+            frames.append(load_season(s, div, refresh=refresh_current and s == newest))
+        except urllib.error.HTTPError as e:
+            # Between seasons (from 1 July) the new season's file may not be published yet: treat the
+            # season as not started rather than failing the whole league. Older seasons must exist.
+            if s != newest or e.code != 404:
+                raise
     df = pd.concat(frames, ignore_index=True).sort_values(["date", "home"]).reset_index(drop=True)
     df["match_id"] = (prefix + df["season"] + "|" + df["date"].dt.strftime("%Y-%m-%d") + "|" + df["home"] + "|" + df["away"])
     assert df["match_id"].is_unique, "duplicate fixture ids"

@@ -32,3 +32,18 @@ def test_checker_failure_publishes_nothing(tmp_path, monkeypatch):
     r = ra.refresh("isl", 100)
     assert r["status"] == "missing" and "checker failed" in r["error"]
     assert not (tmp_path / "isl.json").exists()
+
+
+def test_unpublished_new_season_file_is_skipped(monkeypatch):
+    import urllib.error
+    import pandas as pd
+    from pipeline.ingest import football_data as fd
+
+    def fake(season, div="E0", refresh=False):
+        if season == "2728":
+            raise urllib.error.HTTPError("u", 404, "Not Found", None, None)
+        return pd.DataFrame({"season": [season], "date": [pd.Timestamp("2027-01-01")], "home": ["A"], "away": ["B"],
+                             "hg": [1], "ag": [0]})   # SYNTHETIC one-match season
+    monkeypatch.setattr(fd, "load_season", fake)
+    df = fd.load_all(2026, 2027, prefix="t|")
+    assert set(df.season) == {"2627"}
