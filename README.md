@@ -1,92 +1,182 @@
 # League Predictor
 
-Season forecasts for seven leagues: Premier League, La Liga, Serie A, Bundesliga, Saudi Pro League,
-Indian Super League and MLS. The forecasts cover title, top-four and relegation odds, projected
-points with 80% ranges, finishing-position probabilities and match odds. They come from a
-backtested Poisson/Elo match model and 20,000 simulated seasons.
+Probabilistic season forecasts for seven football leagues, updated automatically twice a day.
 
-## Run it
+**Premier League · La Liga · Serie A · Bundesliga · Saudi Pro League · Indian Super League · MLS**
 
-```powershell
-pip install pandas numpy scipy pytest
-python -m pipeline.backtest.league_backtest --retune     # tune on validation seasons, score held-out season (all leagues)
-python -m pipeline.backtest.season_backtest_all          # choose rating uncertainty from interval coverage
-python -m scripts.refresh_all                            # ingest -> fit -> simulate -> check -> app/data/*.json
-python -m pytest -q tests
-python -m http.server 8765 --bind 127.0.0.1 --directory app   # then open http://127.0.0.1:8765
+For every league the dashboard shows who is likely to win the title, finish in the top four or go
+down, each club's projected points with an 80% range, the chance of every finishing position, odds
+for the upcoming matches, the top-scorer race, player stat leaders and (Premier League) current
+injuries. Every number comes from a match model tested on seasons it never saw, and 20,000 simulated
+seasons.
+
+---
+
+## Contents
+
+- [What it shows](#what-it-shows)
+- [How it works](#how-it-works)
+- [How accurate is it?](#how-accurate-is-it)
+- [Quick start](#quick-start)
+- [Automatic updates in the cloud](#automatic-updates-in-the-cloud)
+- [Project structure](#project-structure)
+- [Data sources and terms](#data-sources-and-terms)
+- [Limitations](#limitations)
+
+---
+
+## What it shows
+
+| Section | Contents |
+|---|---|
+| Summary tiles | Title favourite, club most at risk of relegation, matches played and remaining |
+| Title odds | Every club's chance of winning the league |
+| Next fixtures | Home win / draw / away win probabilities for the next matches |
+| Projected table | Current points, expected final points with 80% range, title / top-four / relegation chances; sortable |
+| Finishing positions | Heatmap of each club's probability of finishing in every position |
+| Players | Top-scorer race with projected goals and top-scorer chance, eight stat leaderboards, injuries |
+| How accurate is it? | Held-out results against simple baselines and bookmaker odds, plus a calibration chart |
+
+The dashboard has Light, Dark and Night themes, works on phones, and picks up new forecasts by itself
+while it is open.
+
+## How it works
+
+```
+results & fixtures ──► match model ──► 20,000 simulated seasons ──► checks ──► dashboard
+ (football-data,        Poisson goals     every remaining fixture      probability     app/data/*.json
+  ESPN, openfootball)   + Elo ratings     played once per season       sums, schema
 ```
 
-You only need `refresh_all` after new results; re-tune every few months or after a season ends.
+1. **Data.** Results, shots on target and fixtures are downloaded and cached. Recent months are
+   re-downloaded on every update so late results and rescheduled matches are picked up.
+2. **Match model.** A Poisson goal model (time-weighted, with shrinkage, a prior for promoted clubs
+   and, where available, shots on target) is blended with Elo ratings. The blend weight and all
+   settings are tuned per league on earlier seasons only.
+3. **Season simulation.** Each remaining fixture is played once in each of 20,000 simulated seasons,
+   using the same goal rates as the displayed match odds. Team strength varies a little between
+   simulations, by an amount chosen so that 80% ranges contain the real outcome about 80% of the
+   time. Tie-breaks: points, goal difference, goals scored.
+4. **Players.** Each scorer's goals per club match is pulled towards the pooled rate of all scorers
+   (by an amount tuned on past seasons) and simulated over the club's remaining fixtures.
+5. **Checks.** A forecast is published only if it passes structural and arithmetic checks (for
+   example, title chances sum to 100%). If a refresh fails, the last verified forecast stays up with
+   an "out of date" warning.
 
-## Layout
+## How accurate is it?
 
-| Path | What it does |
+Each model was tuned on earlier seasons and then scored once on the 2025-26 season (ISL 2025,
+MLS 2026), predicting every match without seeing later results. Log loss: lower is better.
+
+| League | This model | Home/draw/away frequency | Bookmaker closing odds* |
+|---|---|---|---|
+| Premier League | 1.019 | 1.085 | 0.988 |
+| La Liga | 0.977 | 1.050 | 0.948 |
+| Serie A | 0.999 | 1.086 | 0.991 |
+| Bundesliga | 0.975 | 1.071 | 0.921 |
+| Saudi Pro League | 0.894 | 1.066 | – |
+| Indian Super League | 1.040 | 1.116 | – |
+| MLS | 1.048 | 1.064 | – |
+
+\*Closing odds are set just before kick-off, so they are a hindsight benchmark.
+
+- The model is clearly better than the simple baseline in six leagues (MLS: better, but within the
+  margin of error).
+- Bookmaker odds score better in all four leagues where they exist; the gap is clear in Serie A and
+  the Bundesliga and within the margin of error in the Premier League and La Liga.
+- The 80% points ranges contained the real final total for 78–90% of clubs in the held-out seasons.
+- Top-scorer projections: final-goal error for the top 20 scorers was 1.7–3.0 goals, against
+  2.1–4.8 for "current pace continues", and the 80% ranges held the real tally 77–88% of the time.
+  Top-scorer *award* odds are not yet shown to beat the pace baseline.
+
+Full tables: [`docs/accuracy.md`](docs/accuracy.md) and [`docs/scorer_accuracy.md`](docs/scorer_accuracy.md).
+Only a few seasons are available per league, so treat these figures as indicative.
+
+## Quick start
+
+Requires Python 3.11+.
+
+```powershell
+pip install -r requirements.txt
+python -m scripts.refresh_all                                  # download, fit, simulate, check, publish
+python -m http.server 8765 --bind 127.0.0.1 --directory app    # open http://127.0.0.1:8765
+```
+
+Other commands:
+
+```powershell
+python -m pytest -q tests                                      # test suite
+python -m scripts.refresh_all pl laliga --sims 5000            # selected leagues, fewer simulations
+python -m pipeline.backtest.league_backtest --retune           # re-tune match models (once a season)
+python -m pipeline.backtest.season_backtest_all                # re-check season ranges
+python -m pipeline.backtest.scorer_backtest                    # re-tune top-scorer projection
+python -m scripts.accuracy_report                              # rebuild docs/accuracy.md
+```
+
+Re-tune each summer, once a season has finished.
+
+## Automatic updates in the cloud
+
+[`.github/workflows/update.yml`](.github/workflows/update.yml) runs at **09:00 and 21:00 India time**
+(or on demand from the Actions tab). Each run tests the code, refreshes every league, stores the new
+forecasts in this repository and deploys the dashboard to Cloudflare Pages, where Cloudflare Access
+limits it to approved email addresses.
+
+Setup, once:
+
+1. Push this project to a **private** GitHub repository.
+2. In Cloudflare, create an API token with *Account › Cloudflare Pages › Edit* and note your account ID.
+3. Add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+   (optionally `APIFOOTBALL_KEY`).
+4. Run the workflow once; it creates the Pages project `league-predictor`.
+5. In Cloudflare Zero Trust, add a self-hosted Access application for `league-predictor.pages.dev`
+   allowing only your email, and turn on *Restrict previews* in the Pages project settings.
+6. Add the repository variable `ACCESS_READY` = `true` and run the workflow again.
+
+Deployment stays off until step 6, so the site is never public, not even briefly.
+
+## Project structure
+
+| Path | Purpose |
 |---|---|
-| `pipeline/leagues.py` | League registry: source, rules, validation/test seasons, verified-vs-unverified notes |
-| `pipeline/ingest/` | football-data.co.uk (PL, La Liga, Serie A, Bundesliga), ESPN scoreboard (Saudi, ISL, MLS), openfootball fixture dates |
-| `pipeline/models/match_models.py` | Frequency, Elo, Poisson / Dixon–Coles (time decay, shrinkage, promoted-club prior, shots-on-target blend) |
-| `pipeline/models/rates.py` | Poisson rates adjusted so the simulator reproduces the validated Poisson/Elo blend |
-| `pipeline/simulate/season_sim.py` | Monte Carlo season simulator: each fixture once per simulated season, rules per league |
-| `pipeline/backtest/` | Walk-forward match backtest, season-checkpoint backtest |
-| `pipeline/forecast.py`, `scripts/refresh_all.py` | Build, check (football-forecast-checks), publish; the last verified file is kept if a refresh fails |
-| `app/` | Static dashboard (reads `app/data/*.json`) |
-| `docs/` | Data-source probe, backtest notes |
+| `pipeline/leagues.py` | League registry: data source, rules, evaluation seasons, notes |
+| `pipeline/ingest/` | Results, fixtures, player statistics and injury feeds |
+| `pipeline/models/` | Frequency, Elo and Poisson models; blended goal rates |
+| `pipeline/simulate/season_sim.py` | Monte Carlo season simulator |
+| `pipeline/players/` | Stat leaderboards and the top-scorer projection |
+| `pipeline/backtest/` | Match, season and top-scorer backtests |
+| `pipeline/forecast.py` | Builds one league's forecast file |
+| `scripts/refresh_all.py` | Refreshes, checks and publishes every league |
+| `scripts/update.ps1` | Local scheduled update with a log (Windows) |
+| `football-forecast-checks/` | Forecast file checker |
+| `app/` | Static dashboard (HTML, CSS, JavaScript) and published forecasts in `app/data/` |
+| `data/outputs/` | Tuned settings and backtest results |
+| `docs/` | Accuracy reports and data-source notes |
+| `tests/` | Test suite |
 
-## Accuracy
+## Data sources and terms
 
-See `docs/accuracy.md` for every league's held-out results and `docs/scorer_accuracy.md` for the top-scorer projection. Passing the arithmetic checks
-(probability sums, reproducibility, no look-ahead) does not by itself show the forecasts are
-accurate. The accuracy evidence is the held-out log loss, the calibration and the interval
-coverage, and only a few seasons are available.
+| Data | Source | Leagues |
+|---|---|---|
+| Results, shots on target, closing odds | football-data.co.uk | Premier League, La Liga, Serie A, Bundesliga |
+| Results, fixtures, goal events | ESPN public scoreboard (undocumented) | All seven |
+| Fixture dates | openfootball | Premier League, La Liga, Serie A, Bundesliga |
+| Player season statistics | ESPN public team pages (undocumented) | All seven |
+| Injuries and suspensions | Fantasy Premier League game data | Premier League |
+| Injuries (optional, key needed) | API-Football | Free plan covers past seasons only |
 
-## Data and terms
+**Personal use only.** The Fantasy Premier League and API-Football terms allow private, personal use,
+and the terms of the other sources have not been verified for public display. Keep the dashboard
+private (as the cloud setup does) unless every source's terms allow otherwise. Raw downloads stay in
+`data/raw/` and are never published.
 
-Results come from football-data.co.uk and the undocumented ESPN public scoreboard endpoint.
-Fixture dates for the four European leagues come from openfootball. **The terms of use for
-automated collection and public display have not been verified for any source.** Check them
-before publishing the dashboard. Raw data stays in `data/raw/`, and only the derived forecasts go
-into `app/data/`.
+## Limitations
 
-## Injury data (optional, personal use only)
-
-Premier League: current injured, suspended, ineligible and doubtful players come from the official
-Fantasy Premier League game data (free, no key). The Premier League's terms allow private, personal
-use only, so keep the dashboard on your own computer.
-
-Other leagues: reports come from API-Football. Its free plan covers only past seasons (2022-2024), so
-current reports need a paid plan; Saudi Pro League and ISL have no injury coverage there. Details:
-API-Football's free plan (100 requests a day; a refresh uses
-at most 14). Its terms grant no licence to publish the data, so keep the dashboard on your own
-computer while this is enabled.
-
-1. Create a free account at api-football.com and copy your API key from its dashboard.
-2. Save it as a Windows user environment variable (replace the placeholder):
-   `[Environment]::SetEnvironmentVariable("APIFOOTBALL_KEY", "<your key>", "User")`
-   or put it alone in `data/secrets/apifootball.key`. Never put it under `app/`.
-3. Run `python -m scripts.refresh_all`. Each league's Injuries tab then lists the players reported
-   out or doubtful. If the free plan does not cover a league or season, that tab says why.
-
-The reports are shown for reference: they carry no return dates and no history exists to test an
-adjustment, so the match model and the scorer projection do not use them.
-
-## Running in the cloud (no PC needed)
-
-`.github/workflows/update.yml` runs on GitHub at 09:00 and 21:00 India time (or on demand from the
-Actions tab). Each run tests the code, refreshes every league, saves the new forecasts in this private
-repository and deploys `app/` to Cloudflare Pages. A login (Cloudflare Access) keeps the dashboard
-private, which the personal-use terms of the injury sources require.
-
-One-time setup:
-1. GitHub: create an empty **private** repository and push this project to it.
-2. Cloudflare: note your Account ID; create an API token with the permission
-   *Account > Cloudflare Pages > Edit*.
-3. GitHub repository > Settings > Secrets and variables > Actions > Secrets: add
-   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (and `APIFOOTBALL_KEY` if you have one).
-4. Run the workflow once (Actions > Update forecasts > Run workflow). It creates the Pages project
-   `league-predictor` but does not deploy yet.
-5. Cloudflare Zero Trust > Access > Applications > Add a self-hosted application for
-   `league-predictor.pages.dev` and `*.league-predictor.pages.dev`, with a policy that allows only
-   your email address.
-6. GitHub > Settings > Secrets and variables > Actions > Variables: add `ACCESS_READY` = `true`,
-   then run the workflow again. The dashboard is then at https://league-predictor.pages.dev, behind
-   the login.
+- Injuries, suspensions, transfers and minutes played are not part of the model; injury reports are
+  shown for reference only.
+- La Liga and Serie A break ties on head-to-head results; the simulator uses goal difference.
+- Playoffs, relegation play-offs, the ISL playoff format and MLS conferences and MLS Cup are not
+  modelled; only the league table is forecast.
+- Before a European season's first matches, the four European leagues show the previous season's
+  final table rather than a preseason forecast.
+- Forecasts are probabilities, not certainties.

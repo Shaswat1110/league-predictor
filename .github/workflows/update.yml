@@ -50,8 +50,9 @@ jobs:
 
       - name: Save refreshed forecasts in the repo
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          # Commit as the repository owner (GitHub no-reply address), so the owner is the only contributor
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
           git add app/data
           git diff --cached --quiet || git commit -m "Forecast update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
