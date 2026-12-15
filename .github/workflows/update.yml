@@ -64,12 +64,19 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages project create league-predictor --production-branch=main
 
+      # Deploys only after you set the repository variable ACCESS_READY=true, i.e. once Cloudflare Access
+      # protects league-predictor.pages.dev, so the site is never public, not even for one run.
       - name: Deploy dashboard
+        if: vars.ACCESS_READY == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy app --project-name=league-predictor --branch=main --commit-dirty=true
+
+      - name: Deployment waiting for the login
+        if: vars.ACCESS_READY != 'true'
+        run: echo "::warning::Not deployed. Set up Cloudflare Access, then set the repository variable ACCESS_READY to true."
 
       - name: Report a failed league refresh
         if: steps.refresh.outcome == 'failure'

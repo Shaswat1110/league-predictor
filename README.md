@@ -68,3 +68,25 @@ computer while this is enabled.
 
 The reports are shown for reference: they carry no return dates and no history exists to test an
 adjustment, so the match model and the scorer projection do not use them.
+
+## Running in the cloud (no PC needed)
+
+`.github/workflows/update.yml` runs on GitHub at 09:00 and 21:00 India time (or on demand from the
+Actions tab). Each run tests the code, refreshes every league, saves the new forecasts in this private
+repository and deploys `app/` to Cloudflare Pages. A login (Cloudflare Access) keeps the dashboard
+private, which the personal-use terms of the injury sources require.
+
+One-time setup:
+1. GitHub: create an empty **private** repository and push this project to it.
+2. Cloudflare: note your Account ID; create an API token with the permission
+   *Account > Cloudflare Pages > Edit*.
+3. GitHub repository > Settings > Secrets and variables > Actions > Secrets: add
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (and `APIFOOTBALL_KEY` if you have one).
+4. Run the workflow once (Actions > Update forecasts > Run workflow). It creates the Pages project
+   `league-predictor` but does not deploy yet.
+5. Cloudflare Zero Trust > Access > Applications > Add a self-hosted application for
+   `league-predictor.pages.dev` and `*.league-predictor.pages.dev`, with a policy that allows only
+   your email address.
+6. GitHub > Settings > Secrets and variables > Actions > Variables: add `ACCESS_READY` = `true`,
+   then run the workflow again. The dashboard is then at https://league-predictor.pages.dev, behind
+   the login.
