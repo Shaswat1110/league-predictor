@@ -98,3 +98,13 @@ def test_fpl_parse_keeps_current_absences_and_skips_departed():
     assert list(df.name) == ["A Injured", "B Doubt"]
     assert dict(zip(df.name, df.status)) == {"A Injured": "out", "B Doubt": "doubtful"}
     assert df.chance.tolist() == [0, 75] and df.updated.tolist() == ["2026-12-01", "2026-12-10"]
+
+
+def test_shared_site_build_has_no_injury_data(monkeypatch):
+    from pipeline.players import live
+    monkeypatch.setenv("LP_SHARED_SITE", "1")
+    def boom(*a, **k):
+        raise AssertionError("injury source must not be called for the shared site")
+    monkeypatch.setattr(live, "fpl_block", boom)
+    out = live.injury_block("pl", 2026, ["Arsenal"])
+    assert out["status"] == "off" and "rows" not in out

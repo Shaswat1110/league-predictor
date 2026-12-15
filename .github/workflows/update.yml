@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 45
     env:
       LP_ESPN_MAX_AGE_HOURS: "0"                       # always re-fetch live ESPN months in the cloud
-      APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}  # optional; empty if the secret is not set
+      LP_SHARED_SITE: "1"                              # shared site: leave out personal-use-only injury data
       PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4

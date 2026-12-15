@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import unicodedata
 from pathlib import Path
 
@@ -76,7 +77,13 @@ def fpl_block(model_names: list[str]) -> dict:
                     "club are not listed. Shown for reference: the forecasts do not use it."}
 
 
+SHARED_SITE_NOTE = ("Injury reports are not shown on the shared site: their sources (the Fantasy Premier League game "
+                    "and API-Football) allow personal use only.")
+
+
 def injury_block(lid: str, api_season: int, model_names: list[str]) -> dict:
+    if os.environ.get("LP_SHARED_SITE") == "1":   # build for the shared site: no personal-use-only data at all
+        return {"status": "off", "reason": SHARED_SITE_NOTE}
     if lid == "pl":
         return fpl_block(model_names)
     from pipeline.ingest import injuries

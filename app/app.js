@@ -348,7 +348,12 @@
     }
     /* injuries */
     const I = P.injuries || { status: "unavailable", reason: "not in this forecast" };
-    if (I.status !== "ok") {
+    const injTab = $("#tab-injuries"), off = I.status === "off";   // "off": shared-site build, no injury data at all
+    injTab.hidden = off;
+    if (off && injTab.getAttribute("aria-selected") === "true") selectPlayerTab($("#tab-scorers"));
+    if (off) {
+      $("#panel-injuries").innerHTML = "";
+    } else if (I.status !== "ok") {
       $("#panel-injuries").innerHTML = `<p class="empty">No injury feed is connected: ${esc(I.reason)}.</p>
         <p class="method">Outside the Premier League, injury reports come from API-Football, which needs a personal key; its free plan covers only past seasons (2022–2024). Its terms grant no licence to publish the data, so it is meant for running this dashboard on your own computer only.</p>`;
     } else if (!I.rows.length) {
@@ -485,7 +490,11 @@
   ptabs.forEach((b, i) => {
     b.addEventListener("click", () => selectPlayerTab(b));
     b.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); selectPlayerTab(ptabs[(i + (e.key === "ArrowRight" ? 1 : ptabs.length - 1)) % ptabs.length], true); }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const vis = ptabs.filter((t) => !t.hidden), j = vis.indexOf(b);
+        selectPlayerTab(vis[(j + (e.key === "ArrowRight" ? 1 : vis.length - 1)) % vis.length], true);
+      }
     });
   });
 
