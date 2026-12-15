@@ -4,6 +4,11 @@ Probabilistic season forecasts for seven football leagues, updated automatically
 
 **Premier League · La Liga · Serie A · Bundesliga · Saudi Pro League · Indian Super League · MLS**
 
+### [Open the dashboard → league-predictor.pages.dev](https://league-predictor.pages.dev)
+
+Private: sign in with an approved email address and enter the one-time code Cloudflare sends you.
+To run it on your own computer instead, see [Quick start](#quick-start).
+
 For every league the dashboard shows who is likely to win the title, finish in the top four or go
 down, each club's projected points with an 80% range, the chance of every finishing position, odds
 for the upcoming matches, the top-scorer race, player stat leaders and (Premier League) current
