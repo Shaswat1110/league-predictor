@@ -1,0 +1,13 @@
+# raw source data: re-downloaded by the workflow, never published
+data/raw/
+data/processed/
+data/logs/
+# keys
+data/secrets/
+*.key
+.env
+# local tooling and test artefacts
+__pycache__/
+.pytest_cache/
+.playwright-cli/
+shots/

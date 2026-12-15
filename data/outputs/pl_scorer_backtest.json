@@ -1,0 +1,168 @@
+{
+ "league": "pl",
+ "grid": {
+  "0": {
+   "log_score": -3.475362806914881,
+   "gb_log_loss": 0.9492111428908431,
+   "mae_top20": 5.046305555555556,
+   "coverage80_top20": 0.48888888888888893
+  },
+  "2": {
+   "log_score": -2.698599527180982,
+   "gb_log_loss": 0.6764773513229252,
+   "mae_top20": 4.408767777777778,
+   "coverage80_top20": 0.6888888888888889
+  },
+  "4": {
+   "log_score": -2.645140235432726,
+   "gb_log_loss": 0.7005369493335926,
+   "mae_top20": 3.9981466666666665,
+   "coverage80_top20": 0.7055555555555556
+  },
+  "8": {
+   "log_score": -2.5921196362493015,
+   "gb_log_loss": 0.6819010729457167,
+   "mae_top20": 3.506404444444444,
+   "coverage80_top20": 0.7277777777777777
+  },
+  "16": {
+   "log_score": -2.5457360266995943,
+   "gb_log_loss": 0.6892386997465811,
+   "mae_top20": 3.076792222222222,
+   "coverage80_top20": 0.7444444444444445
+  },
+  "32": {
+   "log_score": -2.568986796675606,
+   "gb_log_loss": 0.6857895396049893,
+   "mae_top20": 2.9291211111111113,
+   "coverage80_top20": 0.7444444444444445
+  },
+  "64": {
+   "log_score": -2.664903575977519,
+   "gb_log_loss": 0.6803568699234024,
+   "mae_top20": 2.9721772222222222,
+   "coverage80_top20": 0.688888888888889
+  }
+ },
+ "val_seasons": [
+  "2223",
+  "2324",
+  "2425"
+ ],
+ "test_seasons": [
+  "2526"
+ ],
+ "chosen_b": 16,
+ "test": {
+  "model": [
+   {
+    "log_score": -2.7381961707544877,
+    "gb_log_loss": 0.2854334912951917,
+    "gb_p_winner": 0.7516883333333341,
+    "mae_top20": 2.5564775000000006,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Erling Haaland"
+    ],
+    "winner_goals": 27,
+    "leader_at_cutoff": "Erling Haaland",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-11-01"
+   },
+   {
+    "log_score": -2.451307370461518,
+    "gb_log_loss": 0.016569858329164976,
+    "gb_p_winner": 0.9835666666666666,
+    "mae_top20": 2.495605,
+    "coverage80_top20": 0.75,
+    "winner": [
+     "Erling Haaland"
+    ],
+    "winner_goals": 27,
+    "leader_at_cutoff": "Erling Haaland",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-03"
+   },
+   {
+    "log_score": -2.0495035513393294,
+    "gb_log_loss": 0.057938129503922756,
+    "gb_p_winner": 0.9437083333333333,
+    "mae_top20": 1.1376175,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Erling Haaland"
+    ],
+    "winner_goals": 27,
+    "leader_at_cutoff": "Erling Haaland",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-04"
+   }
+  ],
+  "pace": [
+   {
+    "log_score": -4.2392451335890025,
+    "gb_log_loss": 0.004384598317824099,
+    "gb_p_winner": 0.995625,
+    "mae_top20": 6.7163175,
+    "coverage80_top20": 0.4,
+    "winner": [
+     "Erling Haaland"
+    ],
+    "winner_goals": 27,
+    "leader_at_cutoff": "Erling Haaland",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-11-01"
+   },
+   {
+    "log_score": -2.9369089829971213,
+    "gb_log_loss": 0.0020771557951996494,
+    "gb_p_winner": 0.997925,
+    "mae_top20": 3.3999750000000004,
+    "coverage80_top20": 0.65,
+    "winner": [
+     "Erling Haaland"
+    ],
+    "winner_goals": 27,
+    "leader_at_cutoff": "Erling Haaland",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-03"
+   },
+   {
+    "log_score": -2.132603682195844,
+    "gb_log_loss": 0.04596540755362902,
+    "gb_p_winner": 0.9550749999999998,
+    "mae_top20": 1.4587350000000001,
+    "coverage80_top20": 0.9,
+    "winner": [
+     "Erling Haaland"
+    ],
+    "winner_goals": 27,
+    "leader_at_cutoff": "Erling Haaland",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-04"
+   }
+  ]
+ },
+ "test_summary": {
+  "model": {
+   "log_score": -2.4130023641851115,
+   "gb_log_loss": 0.1199804930427598,
+   "mae_top20": 2.0632333333333337,
+   "coverage80_top20": 0.8166666666666668,
+   "gb_p_winner": 0.8929877777777779
+  },
+  "pace": {
+   "log_score": -3.102919266260656,
+   "gb_log_loss": 0.01747572055555092,
+   "mae_top20": 3.8583425000000005,
+   "coverage80_top20": 0.65,
+   "gb_p_winner": 0.9828749999999999
+  }
+ }
+}

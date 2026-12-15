@@ -1,0 +1,170 @@
+{
+  "league": "isl",
+  "strength_sd": 0.15,
+  "n_val_seasons": 2,
+  "n_test_seasons": 1,
+  "by_sd": [
+    {
+      "split": "test",
+      "sd": 0.0,
+      "abs_err": 3.5296785714,
+      "covered": 0.7678571429,
+      "width": 8.8607142857,
+      "b_title": 0.0959973571
+    },
+    {
+      "split": "test",
+      "sd": 0.1,
+      "abs_err": 3.5341607143,
+      "covered": 0.75,
+      "width": 9.3392857143,
+      "b_title": 0.0943793839
+    },
+    {
+      "split": "test",
+      "sd": 0.15,
+      "abs_err": 3.5280446429,
+      "covered": 0.8035714286,
+      "width": 9.7321428571,
+      "b_title": 0.0937121339
+    },
+    {
+      "split": "test",
+      "sd": 0.2,
+      "abs_err": 3.5338214286,
+      "covered": 0.8571428571,
+      "width": 10.2892857143,
+      "b_title": 0.0902162946
+    },
+    {
+      "split": "test",
+      "sd": 0.25,
+      "abs_err": 3.5414732143,
+      "covered": 0.8928571429,
+      "width": 10.7767857143,
+      "b_title": 0.0881527946
+    },
+    {
+      "split": "test",
+      "sd": 0.3,
+      "abs_err": 3.5494017857,
+      "covered": 0.9285714286,
+      "width": 11.4,
+      "b_title": 0.0859397768
+    },
+    {
+      "split": "val",
+      "sd": 0.0,
+      "abs_err": 4.95515,
+      "covered": 0.7,
+      "width": 11.633,
+      "b_title": 0.04714826
+    },
+    {
+      "split": "val",
+      "sd": 0.1,
+      "abs_err": 4.957895,
+      "covered": 0.77,
+      "width": 12.642,
+      "b_title": 0.04812987
+    },
+    {
+      "split": "val",
+      "sd": 0.15,
+      "abs_err": 4.968945,
+      "covered": 0.79,
+      "width": 13.615,
+      "b_title": 0.048147945
+    },
+    {
+      "split": "val",
+      "sd": 0.2,
+      "abs_err": 4.96641,
+      "covered": 0.84,
+      "width": 14.763,
+      "b_title": 0.04887698
+    },
+    {
+      "split": "val",
+      "sd": 0.25,
+      "abs_err": 4.97252,
+      "covered": 0.85,
+      "width": 16.143,
+      "b_title": 0.048158455
+    },
+    {
+      "split": "val",
+      "sd": 0.3,
+      "abs_err": 5.01037,
+      "covered": 0.88,
+      "width": 17.452,
+      "b_title": 0.04960377
+    }
+  ],
+  "chosen_by_horizon": [
+    {
+      "split": "test",
+      "frac": 0.0,
+      "abs_err": 5.0491428571,
+      "covered": 0.7142857143,
+      "width": 13.1428571429,
+      "b_title": 0.0862291786
+    },
+    {
+      "split": "test",
+      "frac": 0.25,
+      "abs_err": 3.9723928571,
+      "covered": 0.7857142857,
+      "width": 10.9285714286,
+      "b_title": 0.1062768929
+    },
+    {
+      "split": "test",
+      "frac": 0.5,
+      "abs_err": 2.7983214286,
+      "covered": 0.7857142857,
+      "width": 8.5,
+      "b_title": 0.0838657857
+    },
+    {
+      "split": "test",
+      "frac": 0.75,
+      "abs_err": 2.2923214286,
+      "covered": 0.9285714286,
+      "width": 6.3571428571,
+      "b_title": 0.0984766786
+    },
+    {
+      "split": "val",
+      "frac": 0.0,
+      "abs_err": 7.88012,
+      "covered": 0.76,
+      "width": 18.884,
+      "b_title": 0.0679992
+    },
+    {
+      "split": "val",
+      "frac": 0.25,
+      "abs_err": 5.59798,
+      "covered": 0.8,
+      "width": 15.648,
+      "b_title": 0.03679638
+    },
+    {
+      "split": "val",
+      "frac": 0.5,
+      "abs_err": 3.84716,
+      "covered": 0.8,
+      "width": 11.84,
+      "b_title": 0.05897948
+    },
+    {
+      "split": "val",
+      "frac": 0.75,
+      "abs_err": 2.55052,
+      "covered": 0.8,
+      "width": 8.088,
+      "b_title": 0.02881672
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+ "league": "bundesliga",
+ "grid": {
+  "0": {
+   "log_score": -3.303541194771172,
+   "gb_log_loss": 0.7612104428763128,
+   "mae_top20": 4.773919444444444,
+   "coverage80_top20": 0.49444444444444446
+  },
+  "2": {
+   "log_score": -2.5921091954017728,
+   "gb_log_loss": 0.6427140759182787,
+   "mae_top20": 4.092680555555556,
+   "coverage80_top20": 0.7555555555555555
+  },
+  "4": {
+   "log_score": -2.536689915766103,
+   "gb_log_loss": 0.6353898192192421,
+   "mae_top20": 3.6635016666666664,
+   "coverage80_top20": 0.7666666666666667
+  },
+  "8": {
+   "log_score": -2.4646841391802714,
+   "gb_log_loss": 0.6296486523745928,
+   "mae_top20": 3.132553333333333,
+   "coverage80_top20": 0.7944444444444444
+  },
+  "16": {
+   "log_score": -2.4031877276486284,
+   "gb_log_loss": 0.6353804738815944,
+   "mae_top20": 2.661406111111111,
+   "coverage80_top20": 0.8055555555555556
+  },
+  "32": {
+   "log_score": -2.3876891147787993,
+   "gb_log_loss": 0.6418640945679667,
+   "mae_top20": 2.4542833333333336,
+   "coverage80_top20": 0.8111111111111111
+  },
+  "64": {
+   "log_score": -2.4285370847049057,
+   "gb_log_loss": 0.6467518202826371,
+   "mae_top20": 2.4229766666666666,
+   "coverage80_top20": 0.7888888888888889
+  }
+ },
+ "val_seasons": [
+  "2223",
+  "2324",
+  "2425"
+ ],
+ "test_seasons": [
+  "2526"
+ ],
+ "chosen_b": 32,
+ "test": {
+  "model": [
+   {
+    "log_score": -2.79333268236956,
+    "gb_log_loss": 0.19695003312604906,
+    "gb_p_winner": 0.821231666666668,
+    "mae_top20": 3.677772499999999,
+    "coverage80_top20": 0.75,
+    "winner": [
+     "Harry Kane"
+    ],
+    "winner_goals": 36,
+    "leader_at_cutoff": "Harry Kane",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-11-01"
+   },
+   {
+    "log_score": -2.3621048923433703,
+    "gb_log_loss": 0.002252535053293755,
+    "gb_p_winner": 0.99775,
+    "mae_top20": 2.474565,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Harry Kane"
+    ],
+    "winner_goals": 36,
+    "leader_at_cutoff": "Harry Kane",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-17"
+   },
+   {
+    "log_score": -1.979109053992754,
+    "gb_log_loss": -0.0,
+    "gb_p_winner": 1.0,
+    "mae_top20": 1.6144849999999997,
+    "coverage80_top20": 0.9,
+    "winner": [
+     "Harry Kane"
+    ],
+    "winner_goals": 36,
+    "leader_at_cutoff": "Harry Kane",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-14"
+   }
+  ],
+  "pace": [
+   {
+    "log_score": -4.212191649057783,
+    "gb_log_loss": 0.0006502113415863559,
+    "gb_p_winner": 0.99935,
+    "mae_top20": 6.575965000000001,
+    "coverage80_top20": 0.35,
+    "winner": [
+     "Harry Kane"
+    ],
+    "winner_goals": 36,
+    "leader_at_cutoff": "Harry Kane",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-11-01"
+   },
+   {
+    "log_score": -2.610816404278366,
+    "gb_log_loss": 0.00012500781315114446,
+    "gb_p_winner": 0.999875,
+    "mae_top20": 2.7580375,
+    "coverage80_top20": 0.7,
+    "winner": [
+     "Harry Kane"
+    ],
+    "winner_goals": 36,
+    "leader_at_cutoff": "Harry Kane",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-17"
+   },
+   {
+    "log_score": -2.0688864777157945,
+    "gb_log_loss": -0.0,
+    "gb_p_winner": 1.0,
+    "mae_top20": 1.9271225,
+    "coverage80_top20": 0.75,
+    "winner": [
+     "Harry Kane"
+    ],
+    "winner_goals": 36,
+    "leader_at_cutoff": "Harry Kane",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-14"
+   }
+  ]
+ },
+ "test_summary": {
+  "model": {
+   "log_score": -2.378182209568562,
+   "gb_log_loss": 0.06640085605978094,
+   "mae_top20": 2.5889408333333326,
+   "coverage80_top20": 0.8333333333333334,
+   "gb_p_winner": 0.939660555555556
+  },
+  "pace": {
+   "log_score": -2.9639648436839816,
+   "gb_log_loss": 0.0002584063849125001,
+   "mae_top20": 3.7537083333333334,
+   "coverage80_top20": 0.6,
+   "gb_p_winner": 0.9997416666666666
+  }
+ }
+}

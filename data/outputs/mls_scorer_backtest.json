@@ -1,0 +1,167 @@
+{
+ "league": "mls",
+ "grid": {
+  "0": {
+   "log_score": -3.069494270196857,
+   "gb_log_loss": 3.0041423660620565,
+   "mae_top20": 3.8500666666666663,
+   "coverage80_top20": 0.6416666666666667
+  },
+  "2": {
+   "log_score": -2.65383123540231,
+   "gb_log_loss": 2.3111819357590377,
+   "mae_top20": 3.3744358333333335,
+   "coverage80_top20": 0.7916666666666666
+  },
+  "4": {
+   "log_score": -2.622468400732132,
+   "gb_log_loss": 2.2900802316790183,
+   "mae_top20": 3.1020499999999998,
+   "coverage80_top20": 0.7999999999999999
+  },
+  "8": {
+   "log_score": -2.5761657998790732,
+   "gb_log_loss": 2.3064117680106078,
+   "mae_top20": 2.8773083333333336,
+   "coverage80_top20": 0.8083333333333335
+  },
+  "16": {
+   "log_score": -2.567925494695212,
+   "gb_log_loss": 2.329219575647074,
+   "mae_top20": 2.7876075,
+   "coverage80_top20": 0.7916666666666666
+  },
+  "32": {
+   "log_score": -2.6216968765340147,
+   "gb_log_loss": 2.2993036110702154,
+   "mae_top20": 2.8857725000000003,
+   "coverage80_top20": 0.7416666666666666
+  },
+  "64": {
+   "log_score": -2.734623527049667,
+   "gb_log_loss": 2.2901569851621395,
+   "mae_top20": 3.0793424999999996,
+   "coverage80_top20": 0.6416666666666666
+  }
+ },
+ "val_seasons": [
+  "2024",
+  "2025"
+ ],
+ "test_seasons": [
+  "2026"
+ ],
+ "chosen_b": 16,
+ "test": {
+  "model": [
+   {
+    "log_score": -2.909400244674161,
+    "gb_log_loss": 2.4382807306701717,
+    "gb_p_winner": 0.08731083333333321,
+    "mae_top20": 3.1983550000000003,
+    "coverage80_top20": 0.9,
+    "winner": [
+     "Lionel Messi"
+    ],
+    "winner_goals": 26,
+    "leader_at_cutoff": "Petar Musa",
+    "season": "2026",
+    "checkpoint": 0.25,
+    "cutoff": "2026-04-23"
+   },
+   {
+    "log_score": -3.5558823481754778,
+    "gb_log_loss": 2.3460059477390645,
+    "gb_p_winner": 0.09575083333333317,
+    "mae_top20": 3.0440275,
+    "coverage80_top20": 0.7,
+    "winner": [
+     "Lionel Messi"
+    ],
+    "winner_goals": 26,
+    "leader_at_cutoff": "Hugo Cuypers",
+    "season": "2026",
+    "checkpoint": 0.5,
+    "cutoff": "2026-08-01"
+   },
+   {
+    "log_score": -2.244765710962287,
+    "gb_log_loss": 0.6259777483060809,
+    "gb_p_winner": 0.5347383333333341,
+    "mae_top20": 1.6724075000000003,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Lionel Messi"
+    ],
+    "winner_goals": 26,
+    "leader_at_cutoff": "Lionel Messi",
+    "season": "2026",
+    "checkpoint": 0.75,
+    "cutoff": "2026-09-20"
+   }
+  ],
+  "pace": [
+   {
+    "log_score": -4.744289103286377,
+    "gb_log_loss": 2.5955030711300275,
+    "gb_p_winner": 0.07460833333333329,
+    "mae_top20": 7.988312499999999,
+    "coverage80_top20": 0.3,
+    "winner": [
+     "Lionel Messi"
+    ],
+    "winner_goals": 26,
+    "leader_at_cutoff": "Petar Musa",
+    "season": "2026",
+    "checkpoint": 0.25,
+    "cutoff": "2026-04-23"
+   },
+   {
+    "log_score": -4.338670865222289,
+    "gb_log_loss": 2.376967461765437,
+    "gb_p_winner": 0.0928316666666665,
+    "mae_top20": 4.471522499999999,
+    "coverage80_top20": 0.55,
+    "winner": [
+     "Lionel Messi"
+    ],
+    "winner_goals": 26,
+    "leader_at_cutoff": "Hugo Cuypers",
+    "season": "2026",
+    "checkpoint": 0.5,
+    "cutoff": "2026-08-01"
+   },
+   {
+    "log_score": -2.402006421547911,
+    "gb_log_loss": 0.5727719519849743,
+    "gb_p_winner": 0.5639600000000013,
+    "mae_top20": 1.8135574999999995,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Lionel Messi"
+    ],
+    "winner_goals": 26,
+    "leader_at_cutoff": "Lionel Messi",
+    "season": "2026",
+    "checkpoint": 0.75,
+    "cutoff": "2026-09-20"
+   }
+  ]
+ },
+ "test_summary": {
+  "model": {
+   "log_score": -2.903349434603975,
+   "gb_log_loss": 1.8034214755717723,
+   "mae_top20": 2.638263333333333,
+   "coverage80_top20": 0.8166666666666668,
+   "gb_p_winner": 0.23926666666666682
+  },
+  "pace": {
+   "log_score": -3.8283221300188592,
+   "gb_log_loss": 1.8484141616268126,
+   "mae_top20": 4.7577975,
+   "coverage80_top20": 0.5666666666666668,
+   "gb_p_winner": 0.24380000000000038
+  }
+ }
+}

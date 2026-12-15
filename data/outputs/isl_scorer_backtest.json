@@ -1,0 +1,167 @@
+{
+ "league": "isl",
+ "grid": {
+  "0": {
+   "log_score": -2.6304030083983414,
+   "gb_log_loss": 1.9266907305892353,
+   "mae_top20": 2.9810024999999993,
+   "coverage80_top20": 0.6083333333333333
+  },
+  "2": {
+   "log_score": -2.1349990442931897,
+   "gb_log_loss": 1.341729273449376,
+   "mae_top20": 2.625783333333333,
+   "coverage80_top20": 0.8250000000000001
+  },
+  "4": {
+   "log_score": -2.118719552719901,
+   "gb_log_loss": 1.3607601966325342,
+   "mae_top20": 2.4702025,
+   "coverage80_top20": 0.8416666666666667
+  },
+  "8": {
+   "log_score": -2.120220460433385,
+   "gb_log_loss": 1.3206408667968883,
+   "mae_top20": 2.3221374999999997,
+   "coverage80_top20": 0.8250000000000001
+  },
+  "16": {
+   "log_score": -2.1424331312893385,
+   "gb_log_loss": 1.3326481520072881,
+   "mae_top20": 2.1876124999999997,
+   "coverage80_top20": 0.8166666666666668
+  },
+  "32": {
+   "log_score": -2.1934235711400887,
+   "gb_log_loss": 1.3263100922338367,
+   "mae_top20": 2.1135233333333336,
+   "coverage80_top20": 0.7833333333333333
+  },
+  "64": {
+   "log_score": -2.2646344837668897,
+   "gb_log_loss": 1.3011814337543897,
+   "mae_top20": 2.1000866666666664,
+   "coverage80_top20": 0.7333333333333333
+  }
+ },
+ "val_seasons": [
+  "2023",
+  "2024"
+ ],
+ "test_seasons": [
+  "2025"
+ ],
+ "chosen_b": 4,
+ "test": {
+  "model": [
+   {
+    "log_score": -2.3423105138322735,
+    "gb_log_loss": 1.8296638491282182,
+    "gb_p_winner": 0.16046750000000035,
+    "mae_top20": 2.9676125000000004,
+    "coverage80_top20": 0.7,
+    "winner": [
+     "Youssef Ezzejjari"
+    ],
+    "winner_goals": 11,
+    "leader_at_cutoff": "Youssef Ezzejjari",
+    "season": "2025",
+    "checkpoint": 0.25,
+    "cutoff": "2026-03-06"
+   },
+   {
+    "log_score": -1.4670619803806082,
+    "gb_log_loss": 0.679028979699569,
+    "gb_p_winner": 0.5071091666666669,
+    "mae_top20": 1.4016474999999997,
+    "coverage80_top20": 1.0,
+    "winner": [
+     "Youssef Ezzejjari"
+    ],
+    "winner_goals": 11,
+    "leader_at_cutoff": "Youssef Ezzejjari",
+    "season": "2025",
+    "checkpoint": 0.5,
+    "cutoff": "2026-04-09"
+   },
+   {
+    "log_score": -0.9785465897122959,
+    "gb_log_loss": 0.5901544659317784,
+    "gb_p_winner": 0.5542416666666679,
+    "mae_top20": 0.8510250000000003,
+    "coverage80_top20": 0.95,
+    "winner": [
+     "Youssef Ezzejjari"
+    ],
+    "winner_goals": 11,
+    "leader_at_cutoff": "Youssef Ezzejjari",
+    "season": "2025",
+    "checkpoint": 0.75,
+    "cutoff": "2026-05-02"
+   }
+  ],
+  "pace": [
+   {
+    "log_score": -3.02357041677377,
+    "gb_log_loss": 1.2470339937878296,
+    "gb_p_winner": 0.28735583333333287,
+    "mae_top20": 3.3458075000000003,
+    "coverage80_top20": 0.5,
+    "winner": [
+     "Youssef Ezzejjari"
+    ],
+    "winner_goals": 11,
+    "leader_at_cutoff": "Youssef Ezzejjari",
+    "season": "2025",
+    "checkpoint": 0.25,
+    "cutoff": "2026-03-06"
+   },
+   {
+    "log_score": -1.6936426919205665,
+    "gb_log_loss": 0.4111625577943919,
+    "gb_p_winner": 0.662879166666668,
+    "mae_top20": 1.9278025000000003,
+    "coverage80_top20": 0.7,
+    "winner": [
+     "Youssef Ezzejjari"
+    ],
+    "winner_goals": 11,
+    "leader_at_cutoff": "Youssef Ezzejjari",
+    "season": "2025",
+    "checkpoint": 0.5,
+    "cutoff": "2026-04-09"
+   },
+   {
+    "log_score": -1.133830138752289,
+    "gb_log_loss": 0.5987313399516614,
+    "gb_p_winner": 0.5495083333333345,
+    "mae_top20": 1.10209,
+    "coverage80_top20": 0.95,
+    "winner": [
+     "Youssef Ezzejjari"
+    ],
+    "winner_goals": 11,
+    "leader_at_cutoff": "Youssef Ezzejjari",
+    "season": "2025",
+    "checkpoint": 0.75,
+    "cutoff": "2026-05-02"
+   }
+  ]
+ },
+ "test_summary": {
+  "model": {
+   "log_score": -1.5959730279750592,
+   "gb_log_loss": 1.0329490982531886,
+   "mae_top20": 1.7400950000000002,
+   "coverage80_top20": 0.8833333333333333,
+   "gb_p_winner": 0.4072727777777783
+  },
+  "pace": {
+   "log_score": -1.9503477491488752,
+   "gb_log_loss": 0.7523092971779609,
+   "mae_top20": 2.1252333333333335,
+   "coverage80_top20": 0.7166666666666667,
+   "gb_p_winner": 0.49991444444444505
+  }
+ }
+}

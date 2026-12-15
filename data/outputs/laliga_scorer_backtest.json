@@ -1,0 +1,168 @@
+{
+ "league": "laliga",
+ "grid": {
+  "0": {
+   "log_score": -3.2094223324420255,
+   "gb_log_loss": 3.0669468880683977,
+   "mae_top20": 4.2418288888888895,
+   "coverage80_top20": 0.5166666666666667
+  },
+  "2": {
+   "log_score": -2.5630574926205023,
+   "gb_log_loss": 2.1075406837696113,
+   "mae_top20": 3.777400555555556,
+   "coverage80_top20": 0.7444444444444445
+  },
+  "4": {
+   "log_score": -2.531232085643725,
+   "gb_log_loss": 2.1211092584018023,
+   "mae_top20": 3.474017222222222,
+   "coverage80_top20": 0.7722222222222221
+  },
+  "8": {
+   "log_score": -2.4999401551799547,
+   "gb_log_loss": 2.139311552007314,
+   "mae_top20": 3.126356111111111,
+   "coverage80_top20": 0.7722222222222221
+  },
+  "16": {
+   "log_score": -2.4826820466089092,
+   "gb_log_loss": 2.1460238729067265,
+   "mae_top20": 2.8507833333333332,
+   "coverage80_top20": 0.75
+  },
+  "32": {
+   "log_score": -2.5398647730559416,
+   "gb_log_loss": 2.1389936502909936,
+   "mae_top20": 2.7843505555555557,
+   "coverage80_top20": 0.7611111111111111
+  },
+  "64": {
+   "log_score": -2.6470782468447327,
+   "gb_log_loss": 2.175256442741399,
+   "mae_top20": 2.8651066666666667,
+   "coverage80_top20": 0.7
+  }
+ },
+ "val_seasons": [
+  "2223",
+  "2324",
+  "2425"
+ ],
+ "test_seasons": [
+  "2526"
+ ],
+ "chosen_b": 16,
+ "test": {
+  "model": [
+   {
+    "log_score": -2.9673512331795227,
+    "gb_log_loss": 0.4160231485794205,
+    "gb_p_winner": 0.6596650000000013,
+    "mae_top20": 4.107995000000001,
+    "coverage80_top20": 0.65,
+    "winner": [
+     "Kylian Mbapp\u00e9"
+    ],
+    "winner_goals": 25,
+    "leader_at_cutoff": "Kylian Mbapp\u00e9",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-10-26"
+   },
+   {
+    "log_score": -2.5817590174672684,
+    "gb_log_loss": 0.04596104490401737,
+    "gb_p_winner": 0.9550791666666665,
+    "mae_top20": 2.8071825,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Kylian Mbapp\u00e9"
+    ],
+    "winner_goals": 25,
+    "leader_at_cutoff": "Kylian Mbapp\u00e9",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-17"
+   },
+   {
+    "log_score": -1.8454620391423793,
+    "gb_log_loss": 0.04337733996956845,
+    "gb_p_winner": 0.95755,
+    "mae_top20": 1.3555700000000002,
+    "coverage80_top20": 0.8,
+    "winner": [
+     "Kylian Mbapp\u00e9"
+    ],
+    "winner_goals": 25,
+    "leader_at_cutoff": "Kylian Mbapp\u00e9",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-21"
+   }
+  ],
+  "pace": [
+   {
+    "log_score": -4.931697192397037,
+    "gb_log_loss": 0.011920770895693671,
+    "gb_p_winner": 0.98815,
+    "mae_top20": 6.9522024999999985,
+    "coverage80_top20": 0.35,
+    "winner": [
+     "Kylian Mbapp\u00e9"
+    ],
+    "winner_goals": 25,
+    "leader_at_cutoff": "Kylian Mbapp\u00e9",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-10-26"
+   },
+   {
+    "log_score": -3.1163211037095886,
+    "gb_log_loss": 0.009469696376425628,
+    "gb_p_winner": 0.990575,
+    "mae_top20": 3.9431775,
+    "coverage80_top20": 0.45,
+    "winner": [
+     "Kylian Mbapp\u00e9"
+    ],
+    "winner_goals": 25,
+    "leader_at_cutoff": "Kylian Mbapp\u00e9",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-17"
+   },
+   {
+    "log_score": -2.0390647335474466,
+    "gb_log_loss": 0.039772198526722584,
+    "gb_p_winner": 0.9610083333333334,
+    "mae_top20": 1.8775324999999998,
+    "coverage80_top20": 0.7,
+    "winner": [
+     "Kylian Mbapp\u00e9"
+    ],
+    "winner_goals": 25,
+    "leader_at_cutoff": "Kylian Mbapp\u00e9",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-21"
+   }
+  ]
+ },
+ "test_summary": {
+  "model": {
+   "log_score": -2.4648574299297237,
+   "gb_log_loss": 0.16845384448433545,
+   "mae_top20": 2.7569158333333337,
+   "coverage80_top20": 0.7666666666666666,
+   "gb_p_winner": 0.8574313888888893
+  },
+  "pace": {
+   "log_score": -3.3623610098846908,
+   "gb_log_loss": 0.020387555266280628,
+   "mae_top20": 4.2576374999999995,
+   "coverage80_top20": 0.5,
+   "gb_p_winner": 0.9799111111111111
+  }
+ }
+}

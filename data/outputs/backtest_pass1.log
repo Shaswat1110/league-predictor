@@ -1,0 +1,134 @@
+[pl] tuning on ('2223', '2324', '2425')
+  poisson {'lam': 0.3, 'newcomer': 0.45, 'shots_b': 0.6, 'xi': 1.5} val 0.9627 (20 configs)
+  elo {'k': 40, 'home': 75, 'c': 0.6} val 0.9653
+  blend w=0.6 val 0.9591
+[pl] TEST ('2526',) (58s)
+                              n  log_loss   brier     rps
+frequency                 380.0    1.0852  0.6566  0.2279
+elo                       380.0    1.0279  0.6180  0.2091
+poisson_v1                380.0    1.0257  0.6153  0.2079
+poisson_tuned             380.0    1.0213  0.6119  0.2064
+blend                     380.0    1.0192  0.6115  0.2062
+market_closing_hindsight  210.0    0.9875  0.5911  0.1994
+   elo_vs_frequency: -0.0573 [-0.0918, -0.0191]
+   poisson_v1_vs_frequency: -0.0595 [-0.0919, -0.0239]
+   poisson_tuned_vs_frequency: -0.0639 [-0.0895, -0.0350]
+   blend_vs_frequency: -0.0661 [-0.0930, -0.0354]
+   poisson_tuned_vs_v1: -0.0044 [-0.0172, +0.0082]
+   poisson_tuned_vs_elo: -0.0066 [-0.0262, +0.0121]
+   blend_vs_poisson_tuned: -0.0021 [-0.0091, +0.0050]
+   poisson_tuned_vs_market_same_matches: +0.0104 [-0.0130, +0.0330]
+[laliga] tuning on ('2223', '2324', '2425')
+  poisson {'lam': 0.3, 'newcomer': 0.15, 'shots_b': 0.2, 'xi': 0.5} val 0.9762 (17 configs)
+  elo {'k': 25, 'home': 75, 'c': 0.6} val 0.9797
+  blend w=0.7 val 0.9756
+[laliga] TEST ('2526',) (70s)
+                              n  log_loss   brier     rps
+frequency                 380.0    1.0498  0.6324  0.2235
+elo                       380.0    0.9820  0.5821  0.2015
+poisson_v1                380.0    0.9805  0.5821  0.2011
+poisson_tuned             380.0    0.9782  0.5805  0.2002
+blend                     380.0    0.9769  0.5794  0.1999
+market_closing_hindsight  188.0    0.9484  0.5614  0.1867
+   elo_vs_frequency: -0.0678 [-0.1006, -0.0334]
+   poisson_v1_vs_frequency: -0.0693 [-0.1046, -0.0329]
+   poisson_tuned_vs_frequency: -0.0717 [-0.1076, -0.0355]
+   blend_vs_frequency: -0.0729 [-0.1063, -0.0381]
+   poisson_tuned_vs_v1: -0.0024 [-0.0113, +0.0069]
+   poisson_tuned_vs_elo: -0.0038 [-0.0199, +0.0127]
+   blend_vs_poisson_tuned: -0.0012 [-0.0068, +0.0039]
+   poisson_tuned_vs_market_same_matches: +0.0145 [-0.0096, +0.0373]
+[seriea] tuning on ('2223', '2324', '2425')
+  poisson {'lam': 0.3, 'newcomer': 0.3, 'shots_b': 0.2, 'xi': 1.5} val 0.9830 (18 configs)
+  elo {'k': 25, 'home': 50, 'c': 0.7} val 0.9885
+  blend w=0.7 val 0.9816
+[seriea] TEST ('2526',) (96s)
+                              n  log_loss   brier     rps
+frequency                 380.0    1.0864  0.6589  0.2331
+elo                       380.0    1.0059  0.6008  0.2042
+poisson_v1                380.0    0.9974  0.5956  0.2022
+poisson_tuned             380.0    0.9997  0.5975  0.2030
+blend                     380.0    0.9990  0.5968  0.2028
+market_closing_hindsight  198.0    0.9907  0.5948  0.1933
+   elo_vs_frequency: -0.0805 [-0.1148, -0.0428]
+   poisson_v1_vs_frequency: -0.0890 [-0.1237, -0.0539]
+   poisson_tuned_vs_frequency: -0.0867 [-0.1215, -0.0516]
+   blend_vs_frequency: -0.0874 [-0.1215, -0.0534]
+   poisson_tuned_vs_v1: +0.0023 [-0.0035, +0.0083]
+   poisson_tuned_vs_elo: -0.0062 [-0.0216, +0.0099]
+   blend_vs_poisson_tuned: -0.0007 [-0.0057, +0.0040]
+   poisson_tuned_vs_market_same_matches: +0.0328 [+0.0112, +0.0533]
+[bundesliga] tuning on ('2223', '2324', '2425')
+  poisson {'lam': 3.0, 'newcomer': 0.3, 'shots_b': 0.4, 'xi': 1.0} val 0.9990 (18 configs)
+  elo {'k': 25, 'home': 50, 'c': 0.6} val 1.0023
+  blend w=0.6 val 0.9963
+[bundesliga] TEST ('2526',) (58s)
+                              n  log_loss   brier     rps
+frequency                 306.0    1.0707  0.6479  0.2314
+elo                       306.0    0.9794  0.5817  0.1991
+poisson_v1                306.0    0.9798  0.5793  0.1974
+poisson_tuned             306.0    0.9765  0.5778  0.1968
+blend                     306.0    0.9750  0.5777  0.1971
+market_closing_hindsight  149.0    0.9205  0.5409  0.1857
+   elo_vs_frequency: -0.0913 [-0.1299, -0.0511]
+   poisson_v1_vs_frequency: -0.0910 [-0.1343, -0.0467]
+   poisson_tuned_vs_frequency: -0.0942 [-0.1308, -0.0563]
+   blend_vs_frequency: -0.0958 [-0.1317, -0.0581]
+   poisson_tuned_vs_v1: -0.0033 [-0.0125, +0.0055]
+   poisson_tuned_vs_elo: -0.0029 [-0.0182, +0.0127]
+   blend_vs_poisson_tuned: -0.0015 [-0.0078, +0.0046]
+   poisson_tuned_vs_market_same_matches: +0.0323 [+0.0110, +0.0517]
+[saudi] tuning on ('2324', '2425')
+  poisson {'lam': 5.0, 'newcomer': 0.0, 'shots_b': 0.0, 'xi': 0.5} val 0.9621 (16 configs)
+  elo {'k': 40, 'home': 50, 'c': 0.5} val 0.9611
+  blend w=0.5 val 0.9584
+[saudi] TEST ('2526',) (12s)
+                   n  log_loss   brier     rps
+frequency      306.0    1.0658  0.6450  0.2341
+elo            306.0    0.8983  0.5267  0.1768
+poisson_v1     306.0    0.8891  0.5227  0.1747
+poisson_tuned  306.0    0.8972  0.5265  0.1767
+blend          306.0    0.8948  0.5243  0.1757
+   elo_vs_frequency: -0.1675 [-0.1991, -0.1311]
+   poisson_v1_vs_frequency: -0.1766 [-0.2055, -0.1451]
+   poisson_tuned_vs_frequency: -0.1686 [-0.1927, -0.1424]
+   blend_vs_frequency: -0.1710 [-0.1976, -0.1409]
+   poisson_tuned_vs_v1: +0.0080 [+0.0009, +0.0144]
+   poisson_tuned_vs_elo: -0.0011 [-0.0228, +0.0178]
+   blend_vs_poisson_tuned: -0.0024 [-0.0117, +0.0083]
+[isl] tuning on ('2023', '2024')
+  poisson {'lam': 5.0, 'newcomer': 0.3, 'shots_b': 0.0, 'xi': 1.5} val 1.0246 (17 configs)
+  elo {'k': 40, 'home': 50, 'c': 0.6} val 1.0231
+  blend w=0.4 val 1.0201
+[isl] TEST ('2025',) (7s)
+                  n  log_loss   brier     rps
+frequency      91.0    1.1159  0.6762  0.2252
+elo            91.0    1.0370  0.6267  0.2036
+poisson_v1     91.0    1.0496  0.6368  0.2041
+poisson_tuned  91.0    1.0532  0.6348  0.2057
+blend          91.0    1.0401  0.6272  0.2032
+   elo_vs_frequency: -0.0790 [-0.1287, -0.0296]
+   poisson_v1_vs_frequency: -0.0664 [-0.1210, -0.0094]
+   poisson_tuned_vs_frequency: -0.0627 [-0.1005, -0.0262]
+   blend_vs_frequency: -0.0758 [-0.1190, -0.0336]
+   poisson_tuned_vs_v1: +0.0036 [-0.0256, +0.0321]
+   poisson_tuned_vs_elo: +0.0162 [-0.0136, +0.0464]
+   blend_vs_poisson_tuned: -0.0130 [-0.0314, +0.0047]
+[mls] tuning on ('2024', '2025')
+  poisson {'lam': 7.0, 'newcomer': 0.0, 'shots_b': 0.0, 'xi': 1.5} val 1.0482 (18 configs)
+  elo {'k': 15, 'home': 50, 'c': 0.5} val 1.0498
+  blend w=0.6 val 1.0471
+[mls] TEST ('2026',) (24s)
+                   n  log_loss   brier     rps
+frequency      511.0    1.0642  0.6426  0.2264
+elo            511.0    1.0521  0.6333  0.2219
+poisson_v1     511.0    1.0528  0.6330  0.2220
+poisson_tuned  511.0    1.0479  0.6297  0.2202
+blend          511.0    1.0479  0.6300  0.2204
+   elo_vs_frequency: -0.0122 [-0.0291, +0.0043]
+   poisson_v1_vs_frequency: -0.0114 [-0.0369, +0.0134]
+   poisson_tuned_vs_frequency: -0.0164 [-0.0378, +0.0044]
+   blend_vs_frequency: -0.0164 [-0.0356, +0.0023]
+   poisson_tuned_vs_v1: -0.0049 [-0.0113, +0.0013]
+   poisson_tuned_vs_elo: -0.0042 [-0.0132, +0.0048]
+   blend_vs_poisson_tuned: -0.0000 [-0.0037, +0.0038]

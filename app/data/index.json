@@ -1,0 +1,70 @@
+{
+ "leagues": {
+  "pl": {
+   "id": "pl",
+   "status": "ok",
+   "checked_at": "2026-12-15T14:48:03Z",
+   "check": "PASS (Premier League structure and arithmetic only): 20 clubs, 230 fixtures, cutoff 2026-12-14T23:59:59Z",
+   "as_of": "2026-12-14T23:59:59Z",
+   "name": "Premier League"
+  },
+  "laliga": {
+   "id": "laliga",
+   "status": "ok",
+   "checked_at": "2026-12-15T14:48:09Z",
+   "check": "PASS (generic structure and arithmetic only): 20 clubs, 218 fixtures, cutoff 2026-12-14T23:59:59Z",
+   "as_of": "2026-12-14T23:59:59Z",
+   "name": "La Liga"
+  },
+  "seriea": {
+   "id": "seriea",
+   "status": "ok",
+   "checked_at": "2026-12-15T14:48:16Z",
+   "check": "PASS (generic structure and arithmetic only): 20 clubs, 230 fixtures, cutoff 2026-12-14T23:59:59Z",
+   "as_of": "2026-12-14T23:59:59Z",
+   "name": "Serie A"
+  },
+  "bundesliga": {
+   "id": "bundesliga",
+   "status": "ok",
+   "checked_at": "2026-12-15T14:48:23Z",
+   "check": "PASS (generic structure and arithmetic only): 18 clubs, 189 fixtures, cutoff 2026-12-13T23:59:59Z",
+   "as_of": "2026-12-13T23:59:59Z",
+   "name": "Bundesliga"
+  },
+  "saudi": {
+   "id": "saudi",
+   "status": "ok",
+   "checked_at": "2026-12-15T14:48:31Z",
+   "check": "PASS (generic structure and arithmetic only): 18 clubs, 173 fixtures, cutoff 2026-12-12T23:59:59Z",
+   "as_of": "2026-12-12T23:59:59Z",
+   "name": "Saudi Pro League"
+  },
+  "isl": {
+   "id": "isl",
+   "status": "ok",
+   "checked_at": "2026-12-15T14:48:33Z",
+   "check": "PASS (generic structure and arithmetic only): 13 clubs, 103 fixtures, cutoff 2026-12-14T23:59:59Z",
+   "as_of": "2026-12-14T23:59:59Z",
+   "name": "Indian Super League"
+  },
+  "mls": {
+   "id": "mls",
+   "status": "ok",
+   "checked_at": "2026-12-15T14:48:35Z",
+   "check": "PASS (generic structure and arithmetic only): 30 clubs, 210 fixtures, cutoff 2026-11-08T23:59:59Z",
+   "as_of": "2026-11-08T23:59:59Z",
+   "name": "Major League Soccer"
+  }
+ },
+ "order": [
+  "pl",
+  "laliga",
+  "seriea",
+  "bundesliga",
+  "saudi",
+  "isl",
+  "mls"
+ ],
+ "updated_at": "2026-12-15T14:48:38Z"
+}

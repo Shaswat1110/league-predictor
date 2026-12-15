@@ -1,0 +1,167 @@
+{
+ "league": "saudi",
+ "grid": {
+  "0": {
+   "log_score": -3.467419411754055,
+   "gb_log_loss": 1.080119371385572,
+   "mae_top20": 4.520918333333333,
+   "coverage80_top20": 0.5416666666666667
+  },
+  "2": {
+   "log_score": -2.7691935583385923,
+   "gb_log_loss": 0.8685345277874968,
+   "mae_top20": 4.000863333333334,
+   "coverage80_top20": 0.7000000000000001
+  },
+  "4": {
+   "log_score": -2.740280384839396,
+   "gb_log_loss": 0.8574661405836821,
+   "mae_top20": 3.6818475,
+   "coverage80_top20": 0.7083333333333334
+  },
+  "8": {
+   "log_score": -2.6962476494262013,
+   "gb_log_loss": 0.8722024698160998,
+   "mae_top20": 3.390535833333334,
+   "coverage80_top20": 0.7166666666666668
+  },
+  "16": {
+   "log_score": -2.6988207404389484,
+   "gb_log_loss": 0.8638480966948016,
+   "mae_top20": 3.196540833333333,
+   "coverage80_top20": 0.6749999999999999
+  },
+  "32": {
+   "log_score": -2.788579429457117,
+   "gb_log_loss": 0.85683446691813,
+   "mae_top20": 3.2307699999999997,
+   "coverage80_top20": 0.625
+  },
+  "64": {
+   "log_score": -2.921710333787979,
+   "gb_log_loss": 0.8615507366244093,
+   "mae_top20": 3.3703816666666664,
+   "coverage80_top20": 0.6083333333333334
+  }
+ },
+ "val_seasons": [
+  "2324",
+  "2425"
+ ],
+ "test_seasons": [
+  "2526"
+ ],
+ "chosen_b": 8,
+ "test": {
+  "model": [
+   {
+    "log_score": -3.0679639392251934,
+    "gb_log_loss": 3.948082055243849,
+    "gb_p_winner": 0.019291666666666662,
+    "mae_top20": 4.7973275,
+    "coverage80_top20": 0.8,
+    "winner": [
+     "Juli\u00e1n Qui\u00f1ones"
+    ],
+    "winner_goals": 33,
+    "leader_at_cutoff": "Jo\u00e3o F\u00e9lix",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-11-22"
+   },
+   {
+    "log_score": -2.4806523183707,
+    "gb_log_loss": 1.2144777889710852,
+    "gb_p_winner": 0.2968649999999995,
+    "mae_top20": 2.6822225000000004,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Juli\u00e1n Qui\u00f1ones"
+    ],
+    "winner_goals": 33,
+    "leader_at_cutoff": "Juli\u00e1n Qui\u00f1ones",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-28"
+   },
+   {
+    "log_score": -1.9302180872578887,
+    "gb_log_loss": 0.7951614493002247,
+    "gb_p_winner": 0.451508333333333,
+    "mae_top20": 1.5218525,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Juli\u00e1n Qui\u00f1ones"
+    ],
+    "winner_goals": 33,
+    "leader_at_cutoff": "Juli\u00e1n Qui\u00f1ones",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-13"
+   }
+  ],
+  "pace": [
+   {
+    "log_score": -4.4767197125033995,
+    "gb_log_loss": 8.650724584040761,
+    "gb_p_winner": 0.000175,
+    "mae_top20": 7.3748225000000005,
+    "coverage80_top20": 0.4,
+    "winner": [
+     "Juli\u00e1n Qui\u00f1ones"
+    ],
+    "winner_goals": 33,
+    "leader_at_cutoff": "Jo\u00e3o F\u00e9lix",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-11-22"
+   },
+   {
+    "log_score": -2.794873293101013,
+    "gb_log_loss": 1.068762266699226,
+    "gb_p_winner": 0.34343333333333276,
+    "mae_top20": 3.7028725000000002,
+    "coverage80_top20": 0.55,
+    "winner": [
+     "Juli\u00e1n Qui\u00f1ones"
+    ],
+    "winner_goals": 33,
+    "leader_at_cutoff": "Juli\u00e1n Qui\u00f1ones",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-28"
+   },
+   {
+    "log_score": -2.0416211103183537,
+    "gb_log_loss": 0.7759401946390001,
+    "gb_p_winner": 0.4602708333333332,
+    "mae_top20": 1.6935324999999999,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Juli\u00e1n Qui\u00f1ones"
+    ],
+    "winner_goals": 33,
+    "leader_at_cutoff": "Juli\u00e1n Qui\u00f1ones",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-13"
+   }
+  ]
+ },
+ "test_summary": {
+  "model": {
+   "log_score": -2.4929447816179278,
+   "gb_log_loss": 1.9859070978383864,
+   "mae_top20": 3.0004674999999996,
+   "coverage80_top20": 0.8333333333333334,
+   "gb_p_winner": 0.25588833333333305
+  },
+  "pace": {
+   "log_score": -3.1044047053075885,
+   "gb_log_loss": 3.498475681792996,
+   "mae_top20": 4.257075833333333,
+   "coverage80_top20": 0.6,
+   "gb_p_winner": 0.267959722222222
+  }
+ }
+}

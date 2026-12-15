@@ -1,0 +1,78 @@
+# Twice-daily cloud update: refresh data and forecasts, keep them in this (private) repo, deploy the
+# dashboard to Cloudflare Pages, where Cloudflare Access restricts it to the people you allow.
+name: Update forecasts
+
+on:
+  schedule:
+    - cron: "30 3 * * *"    # 09:00 India time
+    - cron: "30 15 * * *"   # 21:00 India time
+  workflow_dispatch: {}      # "Run workflow" button for a manual update
+
+concurrency:
+  group: update-forecasts
+  cancel-in-progress: false
+
+permissions:
+  contents: write            # to commit the refreshed app/data back to this repo
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LP_ESPN_MAX_AGE_HOURS: "0"                       # always re-fetch live ESPN months in the cloud
+      APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}  # optional; empty if the secret is not set
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Restore downloaded source data
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+
+      - name: Tests
+        run: python -m pytest -q tests
+
+      - name: Refresh all leagues
+        id: refresh
+        continue-on-error: true   # a failed league keeps its last verified forecast, marked out of date
+        run: python -m scripts.refresh_all
+
+      - name: Save refreshed forecasts in the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add app/data
+          git diff --cached --quiet || git commit -m "Forecast update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
+      - name: Create the Cloudflare Pages project (first run only)
+        uses: cloudflare/wrangler-action@v3
+        continue-on-error: true   # fails harmlessly once the project exists
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create league-predictor --production-branch=main
+
+      - name: Deploy dashboard
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy app --project-name=league-predictor --branch=main --commit-dirty=true
+
+      - name: Report a failed league refresh
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "::error::At least one league failed to refresh; it shows its last verified forecast, marked out of date."
+          exit 1

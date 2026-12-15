@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>League Predictor — season forecasts for seven football leagues</title>
+<meta name="description" content="Title, top-four and relegation probabilities, projected points and match odds from a backtested Poisson model and 20,000 simulated seasons.">
+<meta name="theme-color" content="#f6f6f4" id="theme-color">
+<script>
+  /* Apply the saved theme before first paint (no flash). Default: light, or night if the system is dark. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("lp-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark" && t !== "night") t = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to forecast</a>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>League Predictor</span></div>
+    <nav aria-label="Leagues" id="league-nav">
+      <button class="tab-arrow" id="tabs-left" type="button" aria-label="Show earlier leagues" hidden>‹</button>
+      <ul class="league-tabs" id="league-tabs" role="list"></ul>
+      <button class="tab-arrow" id="tabs-right" type="button" aria-label="Show more leagues" hidden>›</button>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-theme-set="night" aria-pressed="false">Night</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <section class="intro" aria-labelledby="league-title">
+    <div>
+      <p class="eyebrow" id="league-meta">Loading forecast…</p>
+      <h1 id="league-title">Season forecast</h1>
+      <p class="sub" id="league-sub"></p>
+    </div>
+    <dl class="tiles" id="tiles"></dl>
+  </section>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="h-title">
+      <div class="card-head"><h2 id="h-title">Title odds</h2><p class="hint" id="title-hint"></p></div>
+      <div id="title-bars" class="bars"></div>
+    </section>
+    <section class="card" aria-labelledby="h-fix">
+      <div class="card-head"><h2 id="h-fix">Next fixtures</h2><p class="hint">Home win · draw · away win</p></div>
+      <ol id="fixtures" class="fixtures" role="list"></ol>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-table">
+    <div class="card-head">
+      <h2 id="h-table">Projected table</h2>
+      <p class="hint">Expected final points with an 80% prediction interval. Select a column heading to sort.</p>
+    </div>
+    <ul class="legend" id="proj-legend"></ul>
+    <div class="table-scroll"><table id="proj" class="proj"></table></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-heat">
+    <div class="card-head">
+      <h2 id="h-heat">Finishing-position probabilities</h2>
+      <p class="hint">Each row sums to 100%. Cells under 0.5% are left blank. Coloured column marks: gold 1st, blue top places, red relegation.</p>
+    </div>
+    <div class="table-scroll"><table id="heat" class="heat"></table></div>
+    <div class="scale" aria-hidden="true"><span>0%</span><span class="scale-bar"></span><span id="scale-max">max</span></div>
+  </section>
+
+  <section class="card players" aria-labelledby="h-players">
+    <div class="card-head">
+      <h2 id="h-players">Players</h2>
+      <p class="hint" id="players-hint"></p>
+    </div>
+    <div class="seg" role="tablist" aria-label="Player views">
+      <button role="tab" id="tab-scorers" aria-controls="panel-scorers" aria-selected="true" type="button">Top-scorer race</button>
+      <button role="tab" id="tab-leaders" aria-controls="panel-leaders" aria-selected="false" tabindex="-1" type="button">Stat leaders</button>
+      <button role="tab" id="tab-injuries" aria-controls="panel-injuries" aria-selected="false" tabindex="-1" type="button">Injuries</button>
+    </div>
+    <div id="panel-scorers" role="tabpanel" aria-labelledby="tab-scorers"></div>
+    <div id="panel-leaders" role="tabpanel" aria-labelledby="tab-leaders" hidden></div>
+    <div id="panel-injuries" role="tabpanel" aria-labelledby="tab-injuries" hidden></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="h-perf">
+      <div class="card-head"><h2 id="h-perf">How accurate is it?</h2><p class="hint" id="perf-hint"></p></div>
+      <div id="perf"></div>
+    </section>
+    <section class="card" aria-labelledby="h-cal">
+      <div class="card-head">
+        <h2 id="h-cal">Calibration on the held-out season</h2>
+        <button class="linkish" id="cal-toggle" aria-controls="cal-table" aria-expanded="false" type="button">Show as table</button>
+      </div>
+      <div id="cal-chart" class="cal"></div>
+      <div id="cal-table" hidden></div>
+    </section>
+  </div>
+
+  <section class="card notes" aria-labelledby="h-notes">
+    <div class="card-head"><h2 id="h-notes">Method, sources and limits</h2></div>
+    <div id="notes"></div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>Forecasts are probabilities from a statistical model, not certainties. Results data: football-data.co.uk and the ESPN public scoreboard; player statistics: ESPN public team pages; injury reports (when a key is set): API-Football, for personal use only; see the notes for each league.</p>
+</footer>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>

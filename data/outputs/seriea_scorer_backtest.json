@@ -1,0 +1,168 @@
+{
+ "league": "seriea",
+ "grid": {
+  "0": {
+   "log_score": -3.1903531839166313,
+   "gb_log_loss": 1.2314766418844831,
+   "mae_top20": 4.018819444444444,
+   "coverage80_top20": 0.6000000000000001
+  },
+  "2": {
+   "log_score": -2.5094469105609827,
+   "gb_log_loss": 0.9848516622516067,
+   "mae_top20": 3.510864444444444,
+   "coverage80_top20": 0.7999999999999999
+  },
+  "4": {
+   "log_score": -2.4605783921495714,
+   "gb_log_loss": 0.9832949856776236,
+   "mae_top20": 3.1658333333333335,
+   "coverage80_top20": 0.8222222222222223
+  },
+  "8": {
+   "log_score": -2.4025430864614057,
+   "gb_log_loss": 0.9719168571872037,
+   "mae_top20": 2.762001111111111,
+   "coverage80_top20": 0.8388888888888889
+  },
+  "16": {
+   "log_score": -2.3535616890392004,
+   "gb_log_loss": 0.9625314026511482,
+   "mae_top20": 2.3648461111111114,
+   "coverage80_top20": 0.8500000000000001
+  },
+  "32": {
+   "log_score": -2.3334788211768474,
+   "gb_log_loss": 0.9275181301524112,
+   "mae_top20": 2.173513888888889,
+   "coverage80_top20": 0.8388888888888889
+  },
+  "64": {
+   "log_score": -2.3692599068516613,
+   "gb_log_loss": 0.8674291729833965,
+   "mae_top20": 2.167705555555555,
+   "coverage80_top20": 0.8388888888888889
+  }
+ },
+ "val_seasons": [
+  "2223",
+  "2324",
+  "2425"
+ ],
+ "test_seasons": [
+  "2526"
+ ],
+ "chosen_b": 32,
+ "test": {
+  "model": [
+   {
+    "log_score": -2.7924678924567496,
+    "gb_log_loss": 3.8537849827766304,
+    "gb_p_winner": 0.02119934523809521,
+    "mae_top20": 3.1761925,
+    "coverage80_top20": 0.7,
+    "winner": [
+     "Lautaro Mart\u00ednez"
+    ],
+    "winner_goals": 17,
+    "leader_at_cutoff": "Riccardo Orsolini",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-11-02"
+   },
+   {
+    "log_score": -2.195785023465801,
+    "gb_log_loss": 0.6385351828952475,
+    "gb_p_winner": 0.5280653769841281,
+    "mae_top20": 1.7608075000000003,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Lautaro Mart\u00ednez"
+    ],
+    "winner_goals": 17,
+    "leader_at_cutoff": "Lautaro Mart\u00ednez",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-11"
+   },
+   {
+    "log_score": -1.9626464694706363,
+    "gb_log_loss": 0.09270482668614506,
+    "gb_p_winner": 0.9114625,
+    "mae_top20": 1.3546400000000003,
+    "coverage80_top20": 0.85,
+    "winner": [
+     "Lautaro Mart\u00ednez"
+    ],
+    "winner_goals": 17,
+    "leader_at_cutoff": "Lautaro Mart\u00ednez",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-15"
+   }
+  ],
+  "pace": [
+   {
+    "log_score": -4.5816193949451876,
+    "gb_log_loss": 5.353301674880797,
+    "gb_p_winner": 0.0047325,
+    "mae_top20": 6.129790000000002,
+    "coverage80_top20": 0.35,
+    "winner": [
+     "Lautaro Mart\u00ednez"
+    ],
+    "winner_goals": 17,
+    "leader_at_cutoff": "Riccardo Orsolini",
+    "season": "2526",
+    "checkpoint": 0.25,
+    "cutoff": "2025-11-02"
+   },
+   {
+    "log_score": -2.7582122663219666,
+    "gb_log_loss": 0.2839435140227917,
+    "gb_p_winner": 0.7528091666666682,
+    "mae_top20": 2.6167899999999995,
+    "coverage80_top20": 0.75,
+    "winner": [
+     "Lautaro Mart\u00ednez"
+    ],
+    "winner_goals": 17,
+    "leader_at_cutoff": "Lautaro Mart\u00ednez",
+    "season": "2526",
+    "checkpoint": 0.5,
+    "cutoff": "2026-01-11"
+   },
+   {
+    "log_score": -2.0815585347137584,
+    "gb_log_loss": 0.08177872757335705,
+    "gb_p_winner": 0.9214758333333335,
+    "mae_top20": 1.6817675,
+    "coverage80_top20": 0.7,
+    "winner": [
+     "Lautaro Mart\u00ednez"
+    ],
+    "winner_goals": 17,
+    "leader_at_cutoff": "Lautaro Mart\u00ednez",
+    "season": "2526",
+    "checkpoint": 0.75,
+    "cutoff": "2026-03-15"
+   }
+  ]
+ },
+ "test_summary": {
+  "model": {
+   "log_score": -2.3169664617977292,
+   "gb_log_loss": 1.5283416641193408,
+   "mae_top20": 2.097213333333334,
+   "coverage80_top20": 0.7999999999999999,
+   "gb_p_winner": 0.4869090740740744
+  },
+  "pace": {
+   "log_score": -3.140463398660304,
+   "gb_log_loss": 1.906341305492315,
+   "mae_top20": 3.4761158333333335,
+   "coverage80_top20": 0.6,
+   "gb_p_winner": 0.5596725000000006
+  }
+ }
+}

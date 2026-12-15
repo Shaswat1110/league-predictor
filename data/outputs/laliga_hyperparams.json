@@ -1,0 +1,31 @@
+{
+  "poisson": {
+    "params": {
+      "lam": 0.3,
+      "newcomer": 0.15,
+      "shots_b": 0.2,
+      "xi": 0.5
+    },
+    "val_log_loss": 0.9761766254329295
+  },
+  "elo": {
+    "params": {
+      "k": 25,
+      "home": 75,
+      "c": 0.6
+    },
+    "val_log_loss": 0.9797322222019961
+  },
+  "blend": {
+    "w_poisson": 0.7000000000000001,
+    "val_log_loss": 0.9756080114394565
+  },
+  "v1_reference": {
+    "params": {
+      "xi": 1.0,
+      "lam": 1.0,
+      "newcomer": 0.0,
+      "shots_b": 0.0
+    }
+  }
+}
