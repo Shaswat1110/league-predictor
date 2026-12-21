@@ -3,7 +3,7 @@
   "pl": {
    "id": "pl",
    "status": "ok",
-   "checked_at": "2026-12-21T11:07:26Z",
+   "checked_at": "2026-12-21T22:42:25Z",
    "check": "PASS (Premier League structure and arithmetic only): 20 clubs, 230 fixtures, cutoff 2026-12-14T23:59:59Z",
    "as_of": "2026-12-14T23:59:59Z",
    "name": "Premier League"
@@ -11,7 +11,7 @@
   "laliga": {
    "id": "laliga",
    "status": "ok",
-   "checked_at": "2026-12-21T11:07:29Z",
+   "checked_at": "2026-12-21T22:42:28Z",
    "check": "PASS (generic structure and arithmetic only): 20 clubs, 218 fixtures, cutoff 2026-12-14T23:59:59Z",
    "as_of": "2026-12-14T23:59:59Z",
    "name": "La Liga"
@@ -19,7 +19,7 @@
   "seriea": {
    "id": "seriea",
    "status": "ok",
-   "checked_at": "2026-12-21T11:07:33Z",
+   "checked_at": "2026-12-21T22:42:31Z",
    "check": "PASS (generic structure and arithmetic only): 20 clubs, 230 fixtures, cutoff 2026-12-14T23:59:59Z",
    "as_of": "2026-12-14T23:59:59Z",
    "name": "Serie A"
@@ -27,7 +27,7 @@
   "bundesliga": {
    "id": "bundesliga",
    "status": "ok",
-   "checked_at": "2026-12-21T11:07:37Z",
+   "checked_at": "2026-12-21T22:42:34Z",
    "check": "PASS (generic structure and arithmetic only): 18 clubs, 189 fixtures, cutoff 2026-12-13T23:59:59Z",
    "as_of": "2026-12-13T23:59:59Z",
    "name": "Bundesliga"
@@ -35,23 +35,23 @@
   "saudi": {
    "id": "saudi",
    "status": "ok",
-   "checked_at": "2026-12-21T11:07:40Z",
-   "check": "PASS (generic structure and arithmetic only): 18 clubs, 164 fixtures, cutoff 2026-12-18T23:59:59Z",
-   "as_of": "2026-12-18T23:59:59Z",
+   "checked_at": "2026-12-21T22:42:37Z",
+   "check": "PASS (generic structure and arithmetic only): 18 clubs, 162 fixtures, cutoff 2026-12-21T23:59:59Z",
+   "as_of": "2026-12-21T23:59:59Z",
    "name": "Saudi Pro League"
   },
   "isl": {
    "id": "isl",
    "status": "ok",
-   "checked_at": "2026-12-21T11:07:48Z",
-   "check": "PASS (generic structure and arithmetic only): 13 clubs, 97 fixtures, cutoff 2026-12-20T23:59:59Z",
-   "as_of": "2026-12-20T23:59:59Z",
+   "checked_at": "2026-12-21T22:42:45Z",
+   "check": "PASS (generic structure and arithmetic only): 13 clubs, 96 fixtures, cutoff 2026-12-21T23:59:59Z",
+   "as_of": "2026-12-21T23:59:59Z",
    "name": "Indian Super League"
   },
   "mls": {
    "id": "mls",
    "status": "ok",
-   "checked_at": "2026-12-21T11:07:55Z",
+   "checked_at": "2026-12-21T22:42:52Z",
    "check": "PASS (generic structure and arithmetic only): 30 clubs, 210 fixtures, cutoff 2026-11-08T23:59:59Z",
    "as_of": "2026-11-08T23:59:59Z",
    "name": "Major League Soccer"
@@ -66,5 +66,5 @@
   "isl",
   "mls"
  ],
- "updated_at": "2026-12-21T11:08:02Z"
+ "updated_at": "2026-12-21T22:43:00Z"
 }
